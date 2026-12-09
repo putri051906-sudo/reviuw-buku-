@@ -1,0 +1,1002 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Review Buku - Panduan Modern Penelitian Kuantitatif</title>
+
+<style>
+
+/* =========================
+   PENGATURAN DASAR
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f8f7f2;
+    color: #26352d;
+    line-height: 1.7;
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+
+/* =========================
+   NAVIGASI
+========================= */
+
+header {
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #263e32;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo span {
+    color: #d6bd88;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d6bd88;
+}
+
+/* =========================
+   HALAMAN BERANDA
+========================= */
+
+.hero {
+    min-height: 570px;
+    padding: 70px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    background: linear-gradient(
+        120deg,
+        #e8e6d8,
+        #f8f7f2
+    );
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.tag {
+    display: inline-block;
+    background: #d8e1d5;
+    color: #344c3c;
+    padding: 7px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    margin: 22px 0;
+    color: #263e32;
+}
+
+.hero h1 span {
+    color: #a17d4f;
+}
+
+.hero p {
+    font-size: 16px;
+    color: #5c665d;
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+.btn {
+    display: inline-block;
+    background: #263e32;
+    color: white;
+    padding: 13px 27px;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #a17d4f;
+    transform: translateY(-3px);
+}
+
+.hero-image img {
+    width: 290px;
+    height: 400px;
+    object-fit: cover;
+    border: 8px solid white;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.hero-image img:hover {
+    transform: rotate(2deg) scale(1.03);
+}
+
+/* =========================
+   JUDUL SETIAP BAGIAN
+========================= */
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title span,
+.kesimpulan-box span {
+    color: #a17d4f;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    margin: 8px 0;
+    color: #263e32;
+}
+
+.section-title p {
+    color: #777;
+}
+
+/* =========================
+   IDENTITAS BUKU
+========================= */
+
+.identitas {
+    padding: 80px 10%;
+}
+
+.identitas-card {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    gap: 35px;
+    align-items: center;
+    padding: 40px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    border-left: 6px solid #a17d4f;
+}
+
+.book-icon {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    background: #e8e6d8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+}
+
+.book-info {
+    width: 100%;
+}
+
+.book-info h3 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #263e32;
+}
+
+.info-item {
+    display: flex;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.info-item span {
+    min-width: 125px;
+    color: #a17d4f;
+    font-weight: bold;
+}
+
+.info-item p {
+    color: #555;
+}
+
+/* =========================
+   ISI BUKU
+========================= */
+
+.isi-buku {
+    padding: 80px 10%;
+    background: #eeeee5;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.content-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    transition: 0.3s;
+    border-bottom: 4px solid #d6bd88;
+}
+
+.content-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.09);
+}
+
+.number {
+    width: 43px;
+    height: 43px;
+    background: #263e32;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.content-card h3 {
+    font-size: 20px;
+    color: #263e32;
+    margin-bottom: 12px;
+}
+
+.content-card p {
+    color: #666;
+    font-size: 14px;
+    text-align: justify;
+}
+
+.highlight {
+    background: #263e32;
+}
+
+.highlight h3,
+.highlight p {
+    color: white;
+}
+
+.highlight .number {
+    background: #d6bd88;
+    color: #263e32;
+}
+
+/* =========================
+   KELEBIHAN DAN KEKURANGAN
+========================= */
+
+.evaluasi {
+    padding: 85px 10%;
+    background: #f8f7f2;
+}
+
+.evaluasi-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.evaluasi-card {
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.evaluasi-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.10);
+}
+
+/* IKON EVALUASI */
+
+.evaluasi-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 35px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.kelebihan .evaluasi-icon {
+    background: #e0eadf;
+    color: #326342;
+}
+
+.kekurangan .evaluasi-icon {
+    background: #f2e2d8;
+    color: #a35e40;
+}
+
+/* JUDUL EVALUASI */
+
+.evaluasi-card h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.kelebihan h3 {
+    color: #326342;
+}
+
+.kekurangan h3 {
+    color: #a35e40;
+}
+
+.evaluasi-card .deskripsi {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* DAFTAR EVALUASI */
+
+.evaluasi-card ul {
+    list-style: none;
+}
+
+.evaluasi-card ul li {
+    position: relative;
+    padding-left: 27px;
+    margin-bottom: 17px;
+    font-size: 14px;
+    color: #5d665e;
+    text-align: justify;
+}
+
+.evaluasi-card ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: bold;
+    color: #326342;
+}
+
+.kekurangan ul li::before {
+    content: "!";
+    width: 17px;
+    height: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f2e2d8;
+    color: #a35e40;
+    font-size: 12px;
+}
+
+.evaluasi-card ul li strong {
+    color: #263e32;
+}
+
+/* =========================
+   KESIMPULAN
+========================= */
+
+.kesimpulan {
+    padding: 90px 10%;
+    background: #eeeee5;
+}
+
+.kesimpulan-box {
+    max-width: 900px;
+    margin: auto;
+    padding: 45px;
+    background: #263e32;
+    color: white;
+    border-radius: 15px;
+}
+
+.kesimpulan-box h2 {
+    font-size: 32px;
+    margin: 10px 0 20px;
+    color: #e4d3ae;
+}
+
+.kesimpulan-box p {
+    font-size: 15px;
+    text-align: justify;
+    margin-bottom: 15px;
+    color: #e4e8e3;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 35px 10%;
+    background: #192c23;
+    color: white;
+    text-align: center;
+}
+
+footer h3 {
+    font-size: 24px;
+    color: #d6bd88;
+    margin-bottom: 8px;
+}
+
+footer p {
+    font-size: 13px;
+    color: #d0d5d0;
+}
+
+.copyright {
+    margin-top: 15px;
+    color: #9da99e;
+}
+
+/* =========================
+   RESPONSIVE HP DAN TABLET
+========================= */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-image img {
+        width: 230px;
+        height: 320px;
+    }
+
+    .identitas-card {
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    .info-item {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .evaluasi-container {
+        grid-template-columns: 1fr;
+    }
+
+    .evaluasi-card {
+        padding: 25px;
+    }
+
+    .section-title h2 {
+        font-size: 27px;
+    }
+
+    .kesimpulan-box {
+        padding: 28px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGASI
+========================= -->
+
+<header>
+
+    <div class="logo">
+        Book<span>Review.</span>
+    </div>
+
+    <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#identitas">Identitas Buku</a>
+        <a href="#isi">Isi Buku</a>
+        <a href="#evaluasi">Kelebihan & Kekurangan</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     BERANDA
+========================= -->
+
+<section class="hero" id="beranda">
+
+    <div class="hero-content">
+
+        <span class="tag">RANGKUMAN BUKU</span>
+
+        <h1>
+            Panduan Modern<br>
+            <span>Penelitian Kuantitatif</span>
+        </h1>
+
+        <p>
+            Memahami dasar-dasar penelitian kuantitatif
+            melalui panduan penyusunan penelitian
+            yang sistematis, terarah, dan ilmiah.
+        </p>
+
+        <a href="#identitas" class="btn">
+            Baca Rangkuman
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="sampul.jpeg"
+             alt="Sampul Buku Panduan Modern Penelitian Kuantitatif">
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     IDENTITAS BUKU
+========================= -->
+
+<section class="identitas" id="identitas">
+
+    <div class="section-title">
+
+        <span>INFORMASI BUKU</span>
+
+        <h2>Identitas Buku</h2>
+
+        <p>
+            Informasi lengkap mengenai buku yang dirangkum.
+        </p>
+
+    </div>
+
+    <div class="identitas-card">
+
+        <div class="book-icon">📖</div>
+
+        <div class="book-info">
+
+            <h3>Panduan Modern Penelitian Kuantitatif</h3>
+
+            <div class="info-item">
+                <span>Judul Buku</span>
+                <p>Panduan Modern Penelitian Kuantitatif</p>
+            </div>
+
+            <div class="info-item">
+                <span>Penulis</span>
+                <p>
+                    Kasmadi, SST., M.Pd. dan
+                    Nia Siti Sunariah, M.Pd.
+                </p>
+            </div>
+
+            <div class="info-item">
+                <span>Penerbit</span>
+                <p>Alfabeta, Bandung</p>
+            </div>
+
+            <div class="info-item">
+                <span>Tahun Terbit</span>
+                <p>2016</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ISI BUKU
+========================= -->
+
+<section class="isi-buku" id="isi">
+
+    <div class="section-title">
+
+        <span>RINGKASAN MATERI</span>
+
+        <h2>Isi Buku</h2>
+
+        <p>
+            Pokok-pokok pembahasan dalam buku
+            Panduan Modern Penelitian Kuantitatif.
+        </p>
+
+    </div>
+
+    <div class="content-grid">
+
+        <div class="content-card">
+
+            <div class="number">01</div>
+
+            <h3>Latar Belakang Masalah</h3>
+
+            <p>
+                Latar belakang masalah merupakan bagian
+                yang menjelaskan alasan dilakukannya
+                penelitian. Penulis menekankan bahwa
+                latar belakang harus disusun berdasarkan
+                fakta, kondisi nyata, dan permasalahan
+                yang benar-benar terjadi. Penjelasan
+                harus relevan dengan topik penelitian
+                serta didukung oleh data yang sesuai.
+            </p>
+
+        </div>
+
+        <div class="content-card">
+
+            <div class="number">02</div>
+
+            <h3>Identifikasi Masalah</h3>
+
+            <p>
+                Identifikasi masalah dilakukan untuk
+                menemukan berbagai permasalahan yang
+                akan diteliti. Pada bagian ini dijelaskan
+                mengenai variabel penelitian, yaitu
+                variabel bebas (independen) sebagai
+                variabel yang memengaruhi dan variabel
+                terikat (dependen) sebagai variabel
+                yang dipengaruhi.
+            </p>
+
+        </div>
+
+        <div class="content-card">
+
+            <div class="number">03</div>
+
+            <h3>Pembatasan Masalah</h3>
+
+            <p>
+                Pembatasan masalah bertujuan agar
+                penelitian tidak berkembang terlalu luas.
+                Peneliti perlu menentukan fokus
+                pembahasan, variabel yang diteliti,
+                subjek penelitian, mata pelajaran,
+                standar kompetensi, serta indikator
+                yang sesuai dengan tujuan penelitian.
+            </p>
+
+        </div>
+
+        <div class="content-card">
+
+            <div class="number">04</div>
+
+            <h3>Perumusan Masalah</h3>
+
+            <p>
+                Rumusan masalah disusun dalam bentuk
+                pertanyaan-pertanyaan yang berhubungan
+                dengan permasalahan penelitian.
+                Pertanyaan tersebut dapat membahas
+                hubungan antara variabel bebas dengan
+                variabel terikat, baik secara sendiri-sendiri
+                maupun secara bersama-sama.
+            </p>
+
+        </div>
+
+        <div class="content-card">
+
+            <div class="number">05</div>
+
+            <h3>Kegunaan Penelitian</h3>
+
+            <p>
+                Kegunaan penelitian dibagi menjadi
+                dua bagian, yaitu kegunaan teoretis
+                dan praktis. Kegunaan teoretis berkaitan
+                dengan pengembangan pengetahuan
+                dan teori, sedangkan kegunaan praktis
+                berkaitan dengan manfaat hasil penelitian
+                bagi peneliti, sekolah, guru, dan pihak
+                lain yang membutuhkan.
+            </p>
+
+        </div>
+
+        <div class="content-card highlight">
+
+            <div class="number">06</div>
+
+            <h3>Lampiran Pendukung</h3>
+
+            <p>
+                Pada halaman judul buku juga disebutkan
+                adanya lampiran mengenai langkah-langkah
+                penggunaan program SPSS dan Microsoft
+                Excel. Kedua program tersebut menjadi
+                pendukung dalam pengolahan dan
+                analisis data penelitian kuantitatif.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     KELEBIHAN DAN KEKURANGAN
+========================= -->
+
+<section class="evaluasi" id="evaluasi">
+
+    <div class="section-title">
+
+        <span>ULASAN BUKU</span>
+
+        <h2>Kelebihan dan Kekurangan Buku</h2>
+
+        <p>
+            Penilaian terhadap buku Panduan Modern
+            Penelitian Kuantitatif.
+        </p>
+
+    </div>
+
+    <div class="evaluasi-container">
+
+        <!-- KELEBIHAN -->
+
+        <div class="evaluasi-card kelebihan">
+
+            <div class="evaluasi-icon">
+                +
+            </div>
+
+            <h3>Kelebihan Buku</h3>
+
+            <p class="deskripsi">
+                Beberapa kelebihan yang dapat ditemukan
+                dari materi buku ini antara lain:
+            </p>
+
+            <ul>
+
+                <li>
+                    <strong>Pembahasan sistematis.</strong>
+                    Materi disusun secara terarah mulai dari
+                    latar belakang masalah hingga kegunaan
+                    penelitian.
+                </li>
+
+                <li>
+                    <strong>Bahasa mudah dipahami.</strong>
+                    Penjelasan disampaikan dengan bahasa
+                    yang cukup sederhana sehingga membantu
+                    pembaca memahami dasar penelitian.
+                </li>
+
+                <li>
+                    <strong>Dilengkapi contoh.</strong>
+                    Buku memberikan contoh dalam menyusun
+                    latar belakang masalah dan rumusan
+                    masalah penelitian.
+                </li>
+
+                <li>
+                    <strong>Menjelaskan variabel penelitian.</strong>
+                    Pembaca memperoleh pemahaman mengenai
+                    variabel bebas dan variabel terikat.
+                </li>
+
+                <li>
+                    <strong>Relevan untuk bidang pendidikan.</strong>
+                    Materi memberikan panduan yang bermanfaat
+                    bagi mahasiswa, guru, dan peneliti
+                    dalam menyusun penelitian pendidikan.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- KEKURANGAN -->
+
+        <div class="evaluasi-card kekurangan">
+
+            <div class="evaluasi-icon">
+                −
+            </div>
+
+            <h3>Kekurangan Buku</h3>
+
+            <p class="deskripsi">
+                Beberapa hal yang masih dapat ditingkatkan
+                berdasarkan bagian buku yang tersedia:
+            </p>
+
+            <ul>
+
+                <li>
+                    <strong>Materi yang tersedia masih terbatas.</strong>
+                    Bagian yang dibaca baru mencakup
+                    sebagian Bab I sehingga belum
+                    memberikan gambaran seluruh tahapan
+                    penelitian kuantitatif.
+                </li>
+
+                <li>
+                    <strong>Contoh belum terlalu mendalam.</strong>
+                    Contoh yang ditampilkan lebih banyak
+                    menjelaskan gambaran penyusunan masalah
+                    dan belum menunjukkan pembahasan
+                    penelitian secara lengkap.
+                </li>
+
+                <li>
+                    <strong>Belum terlihat praktik analisis data.</strong>
+                    Pada halaman yang tersedia belum
+                    ditampilkan langkah-langkah pengolahan
+                    dan perhitungan statistik secara rinci.
+                </li>
+
+                <li>
+                    <strong>Penjelasan masih berfokus pada tahap awal.</strong>
+                    Materi yang tersedia lebih menekankan
+                    penyusunan pendahuluan penelitian
+                    dibandingkan pelaksanaan penelitian
+                    secara keseluruhan.
+                </li>
+
+                <li>
+                    <strong>Memerlukan pembahasan lanjutan.</strong>
+                    Pembaca perlu mempelajari bagian
+                    berikutnya untuk memperoleh pemahaman
+                    yang lebih lengkap mengenai penelitian
+                    kuantitatif.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     KESIMPULAN
+========================= -->
+
+<section class="kesimpulan" id="kesimpulan">
+
+    <div class="kesimpulan-box">
+
+        <span>INTI PEMBAHASAN</span>
+
+        <h2>Kesimpulan</h2>
+
+        <p>
+            Buku Panduan Modern Penelitian Kuantitatif
+            memberikan penjelasan mengenai langkah
+            awal dalam menyusun suatu penelitian
+            kuantitatif. Melalui buku ini, pembaca
+            dapat memahami pentingnya menentukan
+            latar belakang masalah, mengidentifikasi
+            permasalahan, membatasi ruang lingkup
+            penelitian, menyusun rumusan masalah,
+            serta mengetahui kegunaan penelitian.
+        </p>
+
+        <p>
+            Buku ini bermanfaat sebagai bahan bacaan
+            bagi mahasiswa, guru, dan peneliti yang
+            ingin memahami dasar penyusunan penelitian
+            kuantitatif, khususnya dalam bidang pendidikan.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <h3>BookReview.</h3>
+
+    <p>
+        Rangkuman Buku Panduan Modern Penelitian Kuantitatif
+    </p>
+
+    <p class="copyright">
+        &copy; 2026 | Dibuat oleh putri imnana untuk tugas pemrograman web
+    </p>
+
+</footer>
+
+</body>
+</html>
